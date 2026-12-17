@@ -529,6 +529,32 @@ impl<T: RangeTreeKey, S: Stats> RangeTree<T, S> {
     pub fn validate(&self) {
         self.tree.validate();
     }
+
+    #[inline]
+    pub fn first(&self) -> Option<(T, T)> {
+        let (start, size) = self.tree.first_key_value()?;
+        Some((*start, *size))
+    }
+
+    #[inline]
+    pub fn last(&self) -> Option<(T, T)> {
+        let (start, size) = self.tree.last_key_value()?;
+        Some((*start, *size))
+    }
+
+    #[inline]
+    pub fn pop_first(&mut self) -> Option<(T, T)> {
+        let (start, size) = self.tree.pop_first()?;
+        self.space -= size;
+        Some((start, size))
+    }
+
+    #[inline]
+    pub fn pop_last(&mut self) -> Option<(T, T)> {
+        let (start, size) = self.tree.pop_last()?;
+        self.space -= size;
+        Some((start, size))
+    }
 }
 
 impl<T: RangeTreeKey> RangeTree<T, TreeInfo> {
